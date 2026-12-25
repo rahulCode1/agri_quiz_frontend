@@ -1,12 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
-import questionReducer from "../features/questionSlice";
-import userReducer from "../features/user/userSlice"
+import questionReducer from "../features/question/questionSlice";
+import userReducer from "../features/user/userSlice";
 
 const store = configureStore({
   reducer: {
     question: questionReducer,
-    user: userReducer
+    user: userReducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        warnAfter: 128,
+      },
+    }),
 });
 
 export default store;

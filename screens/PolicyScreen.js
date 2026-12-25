@@ -9,8 +9,7 @@ import {
   Linking,
   Alert,
   LayoutAnimation,
-  Platform,
-  UIManager,
+
   ActivityIndicator,
 } from "react-native";
 
@@ -19,7 +18,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useDispatch } from "react-redux";
 import { handleSignOutAsync } from "../features/user/userSlice";
 import { useSelector } from "react-redux";
-
 import Colors from "../components/constants/Color";
 
 const DEVELOPER = {
@@ -31,12 +29,7 @@ const DEVELOPER = {
 
 const LAST_UPDATED = "24 December 2026";
 
-if (
-  Platform.OS === "android" &&
-  UIManager.setLayoutAnimationEnabledExperimental
-) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
+
 
 const POLICIES = [
   {

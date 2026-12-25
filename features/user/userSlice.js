@@ -161,16 +161,12 @@ const userSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-
-      // Load user
       .addCase(loadUser.pending, (state) => {
         state.isLoading = "loading";
         state.error = null;
       })
 
       .addCase(loadUser.fulfilled, (state, action) => {
-        console.log(action.payload);
-
         state.user = action.payload;
         state.isLoading = "success";
         state.initialized = true;

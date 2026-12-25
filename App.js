@@ -16,6 +16,7 @@ import { configGoogleSignIn } from "./utils/googleSignin";
 import { loadUser } from "./features/user/userSlice";
 import { useEffect } from "react";
 import Colors from "./components/constants/Color";
+import QuizScreen from "./screens/quiz/QuizScreen";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
@@ -24,7 +25,14 @@ configGoogleSignIn();
 
 const BottomNavigator = () => {
   return (
-    <BottomTabs.Navigator>
+    <BottomTabs.Navigator initialRouteName="Quiz">
+      <BottomTabs.Screen
+        name="Quiz"
+        component={QuizScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
       <BottomTabs.Screen name="Policy" component={PolicyScreen} />
     </BottomTabs.Navigator>
   );
