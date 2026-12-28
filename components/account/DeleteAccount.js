@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import Colors from "../constants/Color";
 import { deleteUserAsync } from "../../features/user/userSlice";
+import { resetQuestions } from "../../features/question/questionSlice";
 
 const DeleteAccount = () => {
   const dispatch = useDispatch();
@@ -57,12 +58,12 @@ const DeleteAccount = () => {
 
     try {
       await dispatch(deleteUserAsync()).unwrap();
+      dispatch(resetQuestions());
 
       // No manual navigation is required.
       // Auth navigator automatically displays Sign-In.
-      
     } catch (err) {
-      console.log(err)
+      console.log(err);
       setError(err?.message || "Unable to delete account. Try again.");
     }
   };
