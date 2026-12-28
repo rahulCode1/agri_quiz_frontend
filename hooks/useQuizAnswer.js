@@ -48,10 +48,11 @@ const useQuizAnswer = (question) => {
     setError(null);
 
     try {
-      const { data } = await api.post("/question/attempt", {
-        questionId: question._id,
-        selectedOption: optionId,
+      const { data } = await api.post(`/question/submit/${question._id}`, {
+        optionId,
       });
+
+     
 
       dispatch(
         updateQuestionProgress({

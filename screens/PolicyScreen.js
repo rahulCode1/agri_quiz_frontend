@@ -9,16 +9,16 @@ import {
   Linking,
   Alert,
   LayoutAnimation,
-
   ActivityIndicator,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { handleSignOutAsync } from "../features/user/userSlice";
-import { useSelector } from "react-redux";
 import Colors from "../components/constants/Color";
+import DeleteAccount from "../components/account/DeleteAccount";
+import QuestionSources from "../components/policy/QuestionSources";
 
 const DEVELOPER = {
   name: "Rahul",
@@ -28,8 +28,6 @@ const DEVELOPER = {
 };
 
 const LAST_UPDATED = "24 December 2026";
-
-
 
 const POLICIES = [
   {
@@ -451,36 +449,6 @@ const PolicyScreen = ({ route }) => {
     ]);
   };
 
-  const handleDeleteAccount = () => {
-    Alert.alert(
-      "Delete your account?",
-      "You can request permanent deletion of your AgriQuiz account and associated personal data. This action cannot be reversed once the deletion is completed.",
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
-        {
-          text: "Request Deletion",
-          style: "destructive",
-          onPress: () =>
-            sendEmail(
-              "AgriQuiz Account Deletion Request",
-              `Hello,
-
-I would like to request permanent deletion of my AgriQuiz account and associated personal information.
-
-Registered email address:
-
-Please confirm once my account and associated data have been deleted.
-
-Thank you.`,
-            ),
-        },
-      ],
-    );
-  };
-
   return (
     <SafeAreaView style={styles.container} edges={["left", "right", "bottom"]}>
       <ScrollView
@@ -524,7 +492,7 @@ Thank you.`,
               building and examination preparation.
             </Text>
           </View>
-
+          <QuestionSources />
           {/* Legal policies */}
           <Text style={styles.groupLabel}>LEGAL INFORMATION</Text>
 
@@ -635,34 +603,8 @@ Thank you.`,
               )}
             </TouchableOpacity>
           )}
-          <TouchableOpacity
-            style={styles.deleteCard}
-            onPress={handleDeleteAccount}
-            activeOpacity={0.75}
-            accessibilityRole="button"
-          >
-            <View style={styles.deleteIcon}>
-              <Ionicons
-                name="trash-outline"
-                size={23}
-                color={Colors.wrongIcon}
-              />
-            </View>
 
-            <View style={styles.policyHeading}>
-              <Text style={styles.deleteTitle}>Delete my account</Text>
-
-              <Text style={styles.deleteDescription}>
-                Request permanent account and data deletion
-              </Text>
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={18}
-              color={Colors.wrongIcon}
-            />
-          </TouchableOpacity>
+          {user && <DeleteAccount />}
 
           <Text style={styles.deleteNote}>
             Signing out or uninstalling the app does not delete your account.

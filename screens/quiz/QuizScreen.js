@@ -44,6 +44,8 @@ const QuestionScreen = () => {
         cursorId: nextCursor,
       }),
     );
+
+
   }, [dispatch, hasMore, nextCursor, isLoading, isRefreshing]);
 
   // Pull to refresh

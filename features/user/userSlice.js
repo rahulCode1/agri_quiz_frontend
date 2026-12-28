@@ -9,6 +9,7 @@ import {
   isCancelledResponse,
   isErrorWithCode,
 } from "@react-native-google-signin/google-signin";
+import api from "../../utils/axios";
 
 import axios from "axios";
 
@@ -142,16 +143,75 @@ export const handleSignOutAsync = createAsyncThunk(
   },
 );
 
+// Delete user
+export const deleteUserAsync = createAsyncThunk(
+  "user/deleteUser",
+
+  async (_, { rejectWithValue }) => {
+    let data;
+
+    try {
+      const response = await api.delete("/user/me");
+
+      data = response.data;
+
+      if (!data.success) {
+        return rejectWithValue({
+          message: data.message || "Unable to delete account",
+        });
+      }
+    } catch (error) {
+      return rejectWithValue({
+        message:
+          error.response?.data?.message ||
+          "Unable to delete account. Please try again.",
+      });
+    }
+
+    // Backend account deletion is successful.
+    // Clear local authentication data.
+
+    const cleanupResults = await Promise.allSettled([
+      GoogleSignin.signOut(),
+
+      SecureStore.deleteItemAsync("auth_token"),
+
+      AsyncStorage.removeItem("user_data"),
+    ]);
+
+    cleanupResults.forEach((result) => {
+      if (result.status === "rejected") {
+        console.warn("Account cleanup failed:", result.reason);
+      }
+    });
+
+    return {
+      success: true,
+      message: data.message,
+    };
+  },
+
+  {
+    condition: (_, { getState }) => {
+      return getState().user.deleteAccountLoading !== "loading";
+    },
+  },
+);
+
+const initialState = {
+  user: null,
+  error: null,
+  isLoading: "idle",
+  logOutLoading: "idle",
+  initialized: false,
+  deleteAccountLoading: "idle",
+  deleteAccountError: null,
+};
+
 const userSlice = createSlice({
   name: "user",
 
-  initialState: {
-    user: null,
-    error: null,
-    isLoading: "idle",
-    logOutLoading: "idle",
-    initialized: false,
-  },
+  initialState,
 
   reducers: {
     clearError: (state) => {
@@ -220,6 +280,30 @@ const userSlice = createSlice({
       .addCase(handleSignOutAsync.rejected, (state, action) => {
         state.logOutLoading = "reject";
         state.error = action.payload?.message || action.error.message;
+      })
+
+      // Delete User
+
+      .addCase(deleteUserAsync.pending, (state) => {
+        state.deleteAccountLoading = "loading";
+        state.deleteAccountError = null;
+      })
+
+      .addCase(deleteUserAsync.fulfilled, () => {
+        return {
+          ...initialState,
+          initialized: true,
+          deleteAccountLoading: "success",
+        };
+      })
+
+      .addCase(deleteUserAsync.rejected, (state, action) => {
+        state.deleteAccountLoading = "reject";
+
+        state.deleteAccountError =
+          action.payload?.message ||
+          action.error?.message ||
+          "Unable to delete account";
       });
   },
 });
