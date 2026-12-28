@@ -152,7 +152,7 @@ export const deleteUserAsync = createAsyncThunk(
 
     try {
       const response = await api.delete("/user/me");
-
+      console.log(response)
       data = response.data;
 
       if (!data.success) {

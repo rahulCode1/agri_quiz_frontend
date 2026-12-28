@@ -44,8 +44,6 @@ const QuestionScreen = () => {
         cursorId: nextCursor,
       }),
     );
-
-
   }, [dispatch, hasMore, nextCursor, isLoading, isRefreshing]);
 
   // Pull to refresh
@@ -77,7 +75,7 @@ const QuestionScreen = () => {
   }, [dispatch, isLoading, isRefreshing]);
 
   return (
-    <SafeAreaView style={styles.container} edges={["left", "right", "bottom"]}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       <QuizList
         questions={question}
         stats={stats}
