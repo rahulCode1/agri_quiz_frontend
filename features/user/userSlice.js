@@ -97,6 +97,12 @@ export const handleGoogleSignInAsync = createAsyncThunk(
 
       return await authenticateUser(result);
     } catch (error) {
+      console.log("Google Sign-In Error:", {
+        code: error.code,
+        message: error.message,
+        details: error,
+      });
+
       if (isErrorWithCode(error)) {
         switch (error.code) {
           case statusCodes.SIGN_IN_CANCELLED:
@@ -117,12 +123,6 @@ export const handleGoogleSignInAsync = createAsyncThunk(
             });
         }
       }
-
-      console.log("Google Sign-In Error:", {
-        code: error.code,
-        message: error.message,
-        details: error,
-      });
 
       return rejectWithValue({
         message: getErrorMessage(error, "Failed to login"),
