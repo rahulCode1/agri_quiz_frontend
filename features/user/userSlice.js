@@ -118,6 +118,12 @@ export const handleGoogleSignInAsync = createAsyncThunk(
         }
       }
 
+      console.log("Google Sign-In Error:", {
+        code: error.code,
+        message: error.message,
+        details: error,
+      });
+
       return rejectWithValue({
         message: getErrorMessage(error, "Failed to login"),
       });
@@ -152,7 +158,7 @@ export const deleteUserAsync = createAsyncThunk(
 
     try {
       const response = await api.delete("/user/me");
-      
+
       data = response.data;
 
       if (!data.success) {
